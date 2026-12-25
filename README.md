@@ -1,66 +1,150 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Deskripsi Proyek
 
-## About Laravel
+FlipPlay adalah aplikasi koleksi media digital untuk menemukan dan mengelola konten film, series, musik, dan podcast. Proyek ini dikembangkan menggunakan Laravel 12 sebagai REST API dan Vite dengan JavaScript modular sebagai antarmuka pengguna. Data media disimpan dalam SQLite dan autentikasi menggunakan JWT.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 2. Instalasi, Konfigurasi, dan Menjalankan Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Persyaratan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 atau lebih baru
+- Composer
+- Node.js dan npm
+- Ekstensi PHP yang dibutuhkan oleh Laravel
 
-## Learning Laravel
+### Langkah instalasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. Clone repository dan masuk ke folder proyek:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+   ```bash
+   git clone <URL_REPOSITORY_GITHUB>
+   cd Flip-play
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Instal dependency backend dan frontend:
 
-## Laravel Sponsors
+   ```bash
+   composer install
+   npm install
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. Buat file konfigurasi dan set aplikasi key:
 
-### Premium Partners
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+   Pada Windows PowerShell atau Command Prompt, gunakan perintah `copy` sesuai terminal yang digunakan.
 
-## Contributing
+4. Pastikan konfigurasi database pada `.env` menggunakan SQLite:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```env
+   DB_CONNECTION=sqlite
+   ```
 
-## Code of Conduct
+   Buat file database jika belum tersedia:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```bash
+   type nul > database\database.sqlite
+   ```
 
-## Security Vulnerabilities
+5. Buat secret JWT:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```bash
+   php artisan jwt:secret
+   ```
 
-## License
+6. Jalankan migrasi dan data awal:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   php artisan storage:link
+   ```
+
+   Data awal menyediakan contoh media serta akun creator berikut:
+
+   ```text
+   Email: creator@flipplay.test
+   Password: password123
+   ```
+
+7. Pastikan URL API frontend sesuai backend. Nilai bawaan pada `src/js/config.js` adalah `http://127.0.0.1:8000/api`. Untuk alamat lain, tambahkan pada `.env`:
+
+   ```env
+   VITE_API_BASE_URL=http://127.0.0.1:8000/api
+   ```
+
+### Menjalankan proyek
+
+Terminal 1 - jalankan backend Laravel:
+
+```bash
+php artisan serve
+```
+
+Backend tersedia di `http://127.0.0.1:8000`.
+
+Terminal 2 - jalankan frontend Vite:
+
+```bash
+npm run dev
+```
+
+Buka alamat yang ditampilkan Vite, biasanya `http://localhost:5173/index.html`.
+
+Untuk menjalankan build frontend produksi:
+
+```bash
+npm run build
+```
+
+## 3. Daftar Fitur dan Cara Penggunaan
+
+- **Registrasi akun**  
+  Buka halaman Register, isi nama, email, kata sandi, dan konfirmasi kata sandi. Akun yang dibuat melalui registrasi publik otomatis memiliki role `user`.
+
+- **Login dan logout**  
+  Buka halaman Login, masukkan email dan kata sandi. Setelah berhasil, status login tersimpan di browser sebagai sesi JWT. Gunakan tombol Logout pada navbar untuk mengakhiri sesi.
+
+- **Melihat katalog media**  
+  Buka halaman beranda dan gulir ke bagian Explore. FlipPlay menampilkan katalog film, series, musik, dan podcast dari API.
+
+- **Pencarian dan filter media**  
+  Ketik judul pada kolom pencarian untuk mencari media secara langsung, atau pilih jenis film, series, musik, atau podcast pada filter jenis. Gunakan tombol reset untuk menghapus filter.
+
+- **Detail dan relasi koleksi melalui API**  
+  Endpoint publik `GET /api/media` menampilkan daftar media dan `GET /api/media/{id}` menampilkan detail media beserta pengguna yang memasukkannya ke koleksi. Katalog dapat difilter dengan parameter `judul`, `jenis`, dan `genre`.
+
+- **Role Based Access Control**  
+  Sistem membedakan role `user` dan `creator`. Registrasi publik selalu menghasilkan role `user`, sedangkan akun creator hanya dibuat atau diatur melalui backend/seeder. Creator Studio tidak dapat dibuka oleh user biasa.
+
+- **Creator Studio - tambah media**  
+  Login sebagai akun creator lalu buka Creator Studio dari navbar. Isi judul, jenis, genre, tahun rilis, durasi, deskripsi, dan thumbnail, kemudian klik Tambah Media.
+
+- **Creator Studio - edit media**  
+  Pada daftar konten, klik tombol Edit pada media yang ingin diubah. Perbarui field atau thumbnail, lalu klik Simpan Perubahan.
+
+- **Creator Studio - hapus media**  
+  Klik tombol Hapus pada daftar konten, lalu konfirmasi penghapusan pada dialog. Thumbnail yang terkait juga dihapus dari penyimpanan publik.
+
+- **Upload thumbnail**  
+  Pada form Creator Studio, pilih file berformat JPG, JPEG, PNG, atau WEBP dengan ukuran maksimal 10 MB. FlipPlay menampilkan preview sebelum konten disimpan.
+
+- **Pengelolaan koleksi pengguna melalui API**  
+  Endpoint yang dilindungi JWT dapat digunakan untuk melihat atau membuat pengguna serta mengelola koleksinya:
+
+  ```text
+  GET    /api/pengguna
+  POST   /api/pengguna
+  GET    /api/pengguna/{id}/koleksi
+  POST   /api/pengguna/{id}/koleksi
+  DELETE /api/pengguna/{id}/koleksi/{media_id}
+  ```
+
+  Untuk endpoint protected, kirim header `Authorization: Bearer <JWT_TOKEN>`.
+
+- **Validasi form kontak**  
+  Form kontak pada beranda memvalidasi nama, format email, dan panjang pesan minimal 10 karakter. Pesan belum dikirim ke server karena backend endpoint kontak belum disediakan.
