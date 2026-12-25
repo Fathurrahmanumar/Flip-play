@@ -20,6 +20,7 @@ class StoreMediaRequest extends FormRequest
             'tahun_rilis'  => ['nullable', 'integer', 'between:1888,2100'],
             'durasi_menit' => ['nullable', 'integer', 'min:1'],
             'deskripsi'    => ['nullable', 'string'],
+            'thumbnail'    => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 
@@ -31,6 +32,9 @@ class StoreMediaRequest extends FormRequest
             'jenis.required' => 'Jenis media wajib diisi.',
             'jenis.in'       => 'Jenis harus salah satu dari: film, series, musik, podcast.',
             'genre.required' => 'Genre wajib diisi.',
+            'thumbnail.image' => 'Thumbnail harus berupa file gambar.',
+            'thumbnail.mimes' => 'Format thumbnail harus jpg, jpeg, png, atau webp.',
+            'thumbnail.max'   => 'Ukuran thumbnail maksimal 10 MB.',
         ];
     }
 }

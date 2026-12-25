@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-flip-950: #05060f;
+  --color-flip-900: #090c1c;
+  --color-flip-800: #111630;
+  --color-flip-700: #1b2245;
+  --color-brand-500: #8b5cf6;
+  --color-brand-400: #a78bfa;
+  --color-accent-500: #3b82f6;
+  --color-accent-400: #60a5fa;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-flip-950 font-sans text-slate-100 antialiased;
+  }
+
+  ::selection {
+    @apply bg-violet-500/40 text-white;
+  }
+
+  /* Scrollbar tipis agar tampilan tetap rapi di mode gelap. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-flip-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
+
+@layer components {
+  .container-flip {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .navbar-glass {
+    @apply border-b border-white/10 bg-flip-950/80 backdrop-blur-xl;
+  }
+
+  .card-dark {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] shadow-xl shadow-black/20 backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition duration-200 hover:from-violet-500 hover:to-blue-400 focus:outline-none focus:ring-2 focus:ring-violet-400/60 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-slate-100 transition duration-200 hover:border-violet-400/50 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-violet-400/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-400/50 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-small {
+    @apply rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/50 hover:text-white;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-medium text-slate-300;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-violet-400/60 focus:outline-none focus:ring-2 focus:ring-violet-500/20;
+  }
+
+  .field-input[aria-invalid="true"] {
+    @apply border-rose-400/70 focus:border-rose-400 focus:ring-rose-500/20;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs text-rose-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-white sm:text-3xl;
+  }
+
+  .muted {
+    @apply text-sm leading-relaxed text-slate-400;
+  }
+}
+
+/* Hero: gradasi radial dibuat dengan CSS agar tidak bergantung gambar eksternal. */
+.hero-glow {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.28), transparent 42%),
+    radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.24), transparent 38%),
+    radial-gradient(circle at 70% 90%, rgba(99, 102, 241, 0.16), transparent 45%);
+}
+
+.grid-glow {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

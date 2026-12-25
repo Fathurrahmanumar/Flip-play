@@ -10,7 +10,7 @@ class Media extends Model
     protected $table = 'media';
 
     protected $fillable = [
-        'judul', 'jenis', 'genre', 'tahun_rilis', 'durasi_menit', 'deskripsi',
+        'judul', 'jenis', 'genre', 'tahun_rilis', 'durasi_menit', 'deskripsi', 'thumbnail',
     ];
 
     public function pengguna(): BelongsToMany

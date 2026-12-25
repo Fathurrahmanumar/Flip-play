@@ -8,6 +8,7 @@ use App\Http\Resources\MediaResource;
 use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -34,10 +35,17 @@ class MediaController extends Controller
         return new MediaResource($media);
     }
 
-    // POST /api/media
+    // POST /api/media or POST /api/creator-studio/media
     public function store(StoreMediaRequest $request): JsonResponse
     {
-        $media = Media::create($request->validated());
+        $data = $request->validated();
+        unset($data['thumbnail']);
+
+        if ($request->hasFile('thumbnail')) {
+            $data['thumbnail'] = $request->file('thumbnail')->store('media/thumbnails', 'public');
+        }
+
+        $media = Media::create($data);
 
         return (new MediaResource($media))
             ->additional(['message' => 'Media berhasil ditambahkan.'])
@@ -45,18 +53,33 @@ class MediaController extends Controller
             ->setStatusCode(201);
     }
 
-    // PUT|PATCH /api/media/{media}
+    // PUT|PATCH /api/media/{media} or PUT|PATCH /api/creator-studio/media/{media}
     public function update(UpdateMediaRequest $request, Media $media)
     {
-        $media->update($request->validated());
+        $data = $request->validated();
+        unset($data['thumbnail']);
+
+        if ($request->hasFile('thumbnail')) {
+            if ($media->thumbnail) {
+                Storage::disk('public')->delete($media->thumbnail);
+            }
+
+            $data['thumbnail'] = $request->file('thumbnail')->store('media/thumbnails', 'public');
+        }
+
+        $media->update($data);
 
         return (new MediaResource($media))
             ->additional(['message' => 'Media berhasil diperbarui.']);
     }
 
-    // DELETE /api/media/{media}
+    // DELETE /api/media/{media} or DELETE /api/creator-studio/media/{media}
     public function destroy(Media $media): JsonResponse
     {
+        if ($media->thumbnail) {
+            Storage::disk('public')->delete($media->thumbnail);
+        }
+
         $media->delete();   // baris pivot ikut terhapus (cascadeOnDelete)
 
         return response()->json(['message' => 'Media berhasil dihapus.']);

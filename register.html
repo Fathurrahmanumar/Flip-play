@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Daftar akun FlipPlay baru dengan role user." />
+    <title>Register — FlipPlay</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Cpath d='M26 18l22 14-22 14z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body class="min-h-screen bg-flip-950">
+    <header class="navbar-glass sticky top-0 z-50">
+      <nav class="container-flip flex h-16 items-center justify-between gap-4" aria-label="Navigasi utama">
+        <a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="FlipPlay Beranda">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-blue-500"><svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+          <span class="text-lg font-extrabold tracking-tight text-white">Flip<span class="text-violet-400">Play</span></span>
+        </a>
+        <button type="button" class="rounded-lg border border-white/10 p-2 text-slate-200 md:hidden" data-nav-toggle aria-expanded="false" aria-label="Buka menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <div class="hidden md:flex md:items-center md:gap-1" data-nav-menu>
+          <a href="index.html" data-nav-link="home" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:text-white">Home</a>
+          <a href="index.html#explore" data-nav-link="explore" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:text-white">Explore</a>
+          <a href="creator-studio.html" data-creator-link data-nav-link="creator" class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-violet-300">Creator Studio</a>
+          <div class="ml-2 flex items-center gap-2 border-l border-white/10 pl-3" data-auth-area>
+            <a href="login.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200">Login</a>
+            <a href="register.html" class="btn-primary px-4 py-2 text-xs">Register</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative min-h-[calc(100vh-4rem)] overflow-hidden">
+      <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <section class="container-flip relative grid gap-12 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-20">
+        <article class="card-dark mx-auto w-full max-w-xl p-6 sm:p-8">
+          <span class="badge border-blue-400/40 bg-blue-500/10 text-blue-200">Role default: user</span>
+          <h1 class="mt-4 text-2xl font-bold text-white sm:text-3xl">Buat akun FlipPlay</h1>
+          <p class="muted mt-2">Registrasi dibuat sebagai <strong class="text-slate-200">user</strong>. Akun creator hanya tersedia melalui seeder backend.</p>
+
+          <p class="mt-5 hidden rounded-xl border border-rose-400/30 bg-rose-500/10 p-3 text-sm text-rose-100" data-register-alert role="alert"></p>
+
+          <form class="mt-6" data-register-form novalidate>
+            <div>
+              <label class="field-label" for="register-name">Nama</label>
+              <input id="register-name" name="name" type="text" class="field-input" placeholder="Nama lengkap" autocomplete="name" />
+              <p class="field-error hidden" data-error-for="name"></p>
+            </div>
+
+            <div class="mt-5">
+              <label class="field-label" for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" class="field-input" placeholder="nama@email.com" autocomplete="email" />
+              <p class="field-error hidden" data-error-for="email"></p>
+            </div>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="field-label" for="register-password">Kata Sandi</label>
+                <input id="register-password" name="password" type="password" class="field-input" placeholder="Minimal 6 karakter" autocomplete="new-password" />
+                <p class="field-error hidden" data-error-for="password"></p>
+              </div>
+              <div>
+                <label class="field-label" for="register-confirmation">Konfirmasi</label>
+                <input id="register-confirmation" name="password_confirmation" type="password" class="field-input" placeholder="Ulangi kata sandi" autocomplete="new-password" />
+                <p class="field-error hidden" data-error-for="password_confirmation"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary mt-7 w-full" data-register-submit>Daftar Akun</button>
+          </form>
+
+          <p class="mt-6 text-center text-sm text-slate-400">
+            Sudah punya akun?
+            <a href="login.html" class="font-semibold text-violet-300 underline underline-offset-4 hover:text-violet-200">Masuk di sini</a>
+          </p>
+        </article>
+
+        <div class="hidden lg:block">
+          <span class="badge border-violet-400/40 bg-violet-500/10 text-violet-200">Mulai sekarang</span>
+          <h2 class="mt-6 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">Satu akun, semua hiburan.</h2>
+          <p class="muted mt-5 max-w-md text-base">Setelah mendaftar, masuk untuk menjelajahi katalog. Jika Anda creator, gunakan akun creator bawaan seeder untuk mengelola konten.</p>
+          <div class="card-dark mt-8 max-w-md p-5">
+            <p class="text-sm font-semibold text-white">Alur singkat</p>
+            <ol class="mt-3 space-y-2 text-sm text-slate-400">
+              <li>1. Isi data registrasi</li>
+              <li>2. Login dengan akun baru</li>
+              <li>3. Jelajahi katalog di beranda</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/5 py-6">
+      <div class="container-flip flex flex-col gap-2 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 FlipPlay. Semua hak dilindungi.</p>
+        <a href="index.html" class="hover:text-violet-300">← Kembali ke beranda</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/register.js"></script>
+  </body>
+</html>

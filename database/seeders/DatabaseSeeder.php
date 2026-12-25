@@ -12,6 +12,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(FlipPlaySeeder::class);
+        $this->call([
+            FlipPlaySeeder::class,
+            CreatorSeeder::class,
+        ]);
     }
 }

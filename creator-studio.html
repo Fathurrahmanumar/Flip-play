@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Creator Studio FlipPlay - kelola konten media creator." />
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Cpath d='M26 18l22 14-22 14z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+  </head>
+  <body class="min-h-screen bg-flip-950">
+    <header class="navbar-glass sticky top-0 z-50">
+      <nav class="container-flip flex h-16 items-center justify-between gap-4" aria-label="Navigasi utama">
+        <a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="FlipPlay Beranda">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-blue-500"><svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+          <span class="text-lg font-extrabold tracking-tight text-white">Flip<span class="text-violet-400">Play</span></span>
+        </a>
+        <button type="button" class="rounded-lg border border-white/10 p-2 text-slate-200 md:hidden" data-nav-toggle aria-expanded="false" aria-label="Buka menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <div class="hidden md:flex md:items-center md:gap-1" data-nav-menu>
+          <a href="index.html" data-nav-link="home" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:text-white">Home</a>
+          <a href="index.html#explore" data-nav-link="explore" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:text-white">Explore</a>
+          <a href="creator-studio.html" data-creator-link data-nav-link="creator" class="hidden rounded-lg px-3 py-2 text-sm font-semibold text-violet-300">Creator Studio</a>
+          <div class="ml-2 flex items-center gap-2 border-l border-white/10 pl-3" data-auth-area>
+            <a href="login.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200">Login</a>
+            <a href="register.html" class="btn-primary px-4 py-2 text-xs">Register</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div data-guard class="fixed inset-0 z-[80] flex items-center justify-center bg-flip-950/95 px-4 backdrop-blur-xl" role="status" aria-live="polite">
+      <div class="card-dark w-full max-w-sm p-8 text-center">
+        <div class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-violet-400"></div>
+        <p class="font-semibold text-white" data-guard-message>Memeriksa hak akses creator...</p>
+        <p class="muted mt-2">Harap tunggu sebentar.</p>
+      </div>
+    </div>
+
+    <main class="container-flip grid gap-6 py-8 lg:grid-cols-[260px_1fr] lg:py-10">
+      <aside class="card-dark h-fit p-4 lg:sticky lg:top-24">
+        <p class="px-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-400">Workspace</p>
+        <h1 class="mt-2 px-2 text-lg font-bold text-white">Creator Studio</h1>
+        <div class="mt-4 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3" data-creator-user>
+          <span class="block text-sm text-slate-400">Memuat akun...</span>
+        </div>
+
+        <nav class="mt-5 space-y-1" aria-label="Navigasi Creator Studio">
+          <a href="#dashboard" class="block rounded-lg bg-violet-500/15 px-3 py-2.5 text-sm font-semibold text-violet-200">Dashboard</a>
+          <a href="#daftar-konten" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Daftar Konten</a>
+          <a href="#tambah-media" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Tambah Media</a>
+        </nav>
+
+        <div class="mt-5 border-t border-white/10 pt-4">
+          <button type="button" class="btn-secondary w-full px-3 py-2.5 text-xs" data-sidebar-logout>Logout</button>
+          <a href="index.html" class="mt-2 block rounded-lg px-3 py-2 text-center text-xs text-slate-400 hover:text-white">← Kembali ke beranda</a>
+        </div>
+      </aside>
+
+      <div class="min-w-0 space-y-8">
+        <section id="dashboard" class="scroll-mt-24">
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="section-title">Dashboard</h2>
+              <p class="muted mt-1">Ringkasan konten yang tersedia dari endpoint creator.</p>
+            </div>
+            <button type="button" class="btn-secondary px-4 py-2 text-xs" data-refresh-media>Refresh Data</button>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5" data-stats aria-live="polite">
+            <div class="card-dark h-20 animate-pulse"></div>
+          </div>
+        </section>
+
+        <section id="tambah-media" class="card-dark scroll-mt-24 p-5 sm:p-6">
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-bold text-white" data-form-title>Tambah Media Baru</h2>
+              <p class="muted mt-1">Field mengikuti validasi StoreMediaRequest backend.</p>
+            </div>
+            <button type="button" class="btn-secondary px-4 py-2 text-xs hidden" data-cancel-edit>Batal Edit</button>
+          </div>
+
+          <p class="mb-5 hidden rounded-xl border p-3 text-sm" data-form-notice role="status"></p>
+
+          <form data-media-form enctype="multipart/form-data" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label class="field-label" for="media-judul">Judul <span class="text-rose-300">*</span></label>
+                <input id="media-judul" name="judul" class="field-input" placeholder="Contoh: FlipPlay Original" maxlength="255" />
+                <p class="field-error hidden" data-error-for="judul"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="media-jenis">Jenis Media <span class="text-rose-300">*</span></label>
+                <select id="media-jenis" name="jenis" class="field-input">
+                  <option value="">Pilih jenis</option>
+                  <option value="film">Film</option>
+                  <option value="series">Series</option>
+                  <option value="musik">Musik</option>
+                  <option value="podcast">Podcast</option>
+                </select>
+                <p class="field-error hidden" data-error-for="jenis"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="media-genre">Genre <span class="text-rose-300">*</span></label>
+                <input id="media-genre" name="genre" class="field-input" placeholder="Contoh: Sci-Fi" maxlength="100" />
+                <p class="field-error hidden" data-error-for="genre"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="media-tahun">Tahun Rilis</label>
+                <input id="media-tahun" name="tahun_rilis" type="number" min="1888" max="2100" class="field-input" placeholder="2026" />
+                <p class="field-error hidden" data-error-for="tahun_rilis"></p>
+              </div>
+
+              <div>
+                <label class="field-label" for="media-durasi">Durasi (menit)</label>
+                <input id="media-durasi" name="durasi_menit" type="number" min="1" class="field-input" placeholder="90" />
+                <p class="field-error hidden" data-error-for="durasi_menit"></p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="field-label" for="media-deskripsi">Deskripsi</label>
+                <textarea id="media-deskripsi" name="deskripsi" rows="3" class="field-input resize-none" placeholder="Deskripsi singkat media..."></textarea>
+                <p class="field-error hidden" data-error-for="deskripsi"></p>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label class="field-label" for="media-thumbnail">Thumbnail</label>
+                <div class="grid gap-4 sm:grid-cols-[180px_1fr] sm:items-center">
+                  <img data-thumbnail-preview class="h-32 w-full rounded-xl object-cover ring-1 ring-white/10" alt="Preview thumbnail" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%23111630'/%3E%3Ctext x='160' y='105' text-anchor='middle' font-family='Segoe UI' font-size='16' fill='%2394a3b8'%3EBelum ada preview%3C/text%3E%3C/svg%3E" />
+                  <div>
+                    <input id="media-thumbnail" name="thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="block w-full text-xs text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-500/20 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-violet-200 hover:file:bg-violet-500/30" />
+                    <p class="mt-2 text-xs text-slate-500" data-thumbnail-name>Belum ada file dipilih • maks. 10 MB (jpg, jpeg, png, webp)</p>
+                    <p class="field-error hidden" data-error-for="thumbnail"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button type="submit" class="btn-primary" data-media-submit>Tambah Media</button>
+              <button type="reset" class="btn-secondary" data-reset-form>Reset Form</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="daftar-konten" class="scroll-mt-24">
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="section-title">Daftar Konten</h2>
+              <p class="muted mt-1" data-list-info>Memuat konten...</p>
+            </div>
+          </div>
+          <div class="grid gap-4" data-media-list aria-live="polite">
+            <div class="card-dark h-24 animate-pulse"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-6">
+      <div class="container-flip flex flex-col gap-2 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 FlipPlay — Creator Studio.</p>
+        <p>Halaman ini hanya untuk role creator.</p>
+      </div>
+    </footer>
+
+    <div data-delete-modal class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/70 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+      <div class="card-dark w-full max-w-md p-6">
+        <h2 id="delete-title" class="text-lg font-bold text-white">Hapus media?</h2>
+        <p class="muted mt-2" data-delete-message>Yakin ingin menghapus media ini?</p>
+        <div class="mt-6 flex justify-end gap-3">
+          <button type="button" class="btn-secondary px-4 py-2.5 text-sm" data-delete-cancel>Batal</button>
+          <button type="button" class="btn-danger" data-delete-confirm>Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/creator-studio.js"></script>
+  </body>
+</html>

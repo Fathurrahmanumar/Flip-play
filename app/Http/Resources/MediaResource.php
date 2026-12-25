@@ -14,9 +14,11 @@ class MediaResource extends JsonResource
             'judul'        => $this->judul,
             'jenis'        => $this->jenis,
             'genre'        => $this->genre,
-            'tahun_rilis'  => $this->tahun_rilis,
-            'durasi_menit' => $this->durasi_menit,
-            'deskripsi'    => $this->deskripsi,
+            'tahun_rilis'   => $this->tahun_rilis,
+            'durasi_menit'  => $this->durasi_menit,
+            'deskripsi'     => $this->deskripsi,
+            'thumbnail'     => $this->thumbnail,
+            'thumbnail_url' => $this->thumbnail ? asset('storage/'.$this->thumbnail) : null,
 
             // relasi: hanya muncul jika di-load
             'pengguna' => PenggunaResource::collection($this->whenLoaded('pengguna')),
